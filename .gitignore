@@ -1,0 +1,21 @@
+# macOS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Node (in case nanti pake build tool)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Vercel
+.vercel
+.env*.local
+
+# Build output (kalau nanti pindah ke Vite/dst)
+dist/
+build/
+.cache/

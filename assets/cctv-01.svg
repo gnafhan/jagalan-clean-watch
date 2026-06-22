@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="POV CCTV simulasi titik rawan sampah 1">
+  <defs>
+    <radialGradient id="pool0" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3a3530" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#3a3530" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#3a3530" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig0" cx="50%" cy="50%" r="75%">
+      <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.85"/>
+    </radialGradient>
+    <filter id="grain0" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="0" />
+      <feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0   0 0 0 0.35 0" />
+    </filter>
+  </defs>
+
+  <!-- sky / wall -->
+  <polygon points="0,0 1280,0 1280,360.0 0,396.00000000000006" fill="#1c2230" />
+  <!-- wall stripes -->
+  <line x1="0" y1="0" x2="1280" y2="-30" stroke="#2d2825" stroke-width="1" opacity="0.45" />
+<line x1="0" y1="60" x2="1280" y2="30" stroke="#2d2825" stroke-width="1" opacity="0.45" />
+<line x1="0" y1="120" x2="1280" y2="90" stroke="#2d2825" stroke-width="1" opacity="0.45" />
+<line x1="0" y1="180" x2="1280" y2="150" stroke="#2d2825" stroke-width="1" opacity="0.45" />
+<line x1="0" y1="240" x2="1280" y2="210" stroke="#2d2825" stroke-width="1" opacity="0.45" />
+<line x1="0" y1="300" x2="1280" y2="270" stroke="#2d2825" stroke-width="1" opacity="0.45" />
+<rect x="230.39999999999998" y="0" width="14" height="396.00000000000006" fill="#22201c" opacity="0.85" />
+<rect x="230.39999999999998" y="0" width="14" height="396.00000000000006" fill="#000" opacity="0.5" />
+<rect x="1088.0" y="0" width="14" height="396.00000000000006" fill="#22201c" opacity="0.85" />
+<rect x="1088.0" y="0" width="14" height="396.00000000000006" fill="#000" opacity="0.5" />
+
+
+  <!-- ground (perspective) -->
+  <polygon points="0,396.00000000000006 1280,360.0 1280,720 0,720" fill="#1a1714" />
+  <!-- ground perspective grid (faint) -->
+  <g stroke="#2d2825" stroke-width="1" opacity="0.35">
+    <line x1="0" y1="468.0" x2="1280" y2="446.4" />
+    <line x1="0" y1="561.6" x2="1280" y2="547.2" />
+    <line x1="-150" y1="720" x2="512.0" y2="360.0" />
+    <line x1="640.0" y1="360.0" x2="896.0" y2="720" />
+    <line x1="768.0" y1="360.0" x2="1480" y2="720" />
+  </g>
+
+  <!-- ambient sodium light pool on ground -->
+  <ellipse cx="448.0" cy="540.0" rx="380" ry="160" fill="url(#pool0)" />
+
+  <!-- trash can / nearby object -->
+  
+        <rect x="1100.8" y="302.4" width="80" height="110" fill="#0d0b09" />
+        <rect x="1100.8" y="302.4" width="80" height="14" fill="#1a1612" />
+        <ellipse cx="1140.8" cy="396.00000000000006" rx="40" ry="4" fill="#000" opacity="0.7" />
+    
+
+  <!-- trash piles -->
+  <ellipse cx="358.40000000000003" cy="561.6" rx="28.0" ry="18.0" fill="#0a0807" />
+<ellipse cx="352.40000000000003" cy="557.6" rx="21.0" ry="12.6" fill="#0e0b09" />
+<ellipse cx="380.40000000000003" cy="565.6" rx="18.0" ry="12.0" fill="#0c0907" />
+<rect x="333.8292772043534" y="570.6299494443313" width="4.291323856929842" height="2.5747943141579053" fill="#1a1612" transform="rotate(32 333.8292772043534 570.6299494443313)" />
+<rect x="332.7241368866953" y="568.6065212109543" width="3.41673573072835" height="2.05004143843701" fill="#1a1612" transform="rotate(48 332.7241368866953 568.6065212109543)" />
+<rect x="377.80220919630653" y="552.9963143305171" width="2.085042429566019" height="1.2510254577396112" fill="#1a1612" transform="rotate(49 377.80220919630653 552.9963143305171)" />
+<rect x="353.8819469632196" y="568.6373539295158" width="2.006318160053332" height="1.2037908960319992" fill="#1a1612" transform="rotate(57 353.8819469632196 568.6373539295158)" />
+  <ellipse cx="793.6" cy="475.20000000000005" rx="19.599999999999998" ry="12.6" fill="#0a0807" />
+<ellipse cx="787.6" cy="471.20000000000005" rx="14.7" ry="8.819999999999999" fill="#0e0b09" />
+<ellipse cx="809.0" cy="478.00000000000006" rx="12.6" ry="8.399999999999999" fill="#0c0907" />
+<rect x="815.0518521496704" y="483.1654142380322" width="2.169654103180426" height="1.3017924619082555" fill="#1a1612" transform="rotate(10 815.0518521496704 483.1654142380322)" />
+<rect x="787.0641435761889" y="470.4095896245181" width="4.4268861339181" height="2.65613168035086" fill="#1a1612" transform="rotate(39 787.0641435761889 470.4095896245181)" />
+<rect x="781.9144783188672" y="471.1161441187517" width="2.1072033252091114" height="1.2643219951254667" fill="#1a1612" transform="rotate(87 781.9144783188672 471.1161441187517)" />
+<rect x="777.5303302167861" y="474.694368707971" width="3.180595460616114" height="1.9083572763696683" fill="#1a1612" transform="rotate(65 777.5303302167861 474.694368707971)" />
+
+  <!-- vague human silhouette (anonymous) -->
+  <ellipse cx="576.0" cy="464.99999999999994" rx="22.880000000000003" ry="45.5" fill="#000" opacity="0.3" /><circle cx="576.0" cy="412.99999999999994" r="13.312000000000001" fill="#000" opacity="0.3" /><rect x="588.48" y="451.99999999999994" width="7.4879999999999995" height="58.5" fill="#000" opacity="0.24" transform="rotate(20 588.48 451.99999999999994)" />
+
+  <!-- vignette -->
+  <rect width="100%" height="100%" fill="url(#vig0)" />
+
+  <!-- noise grain -->
+  <rect width="100%" height="100%" filter="url(#grain0)" opacity="0.45" />
+
+  <!-- burned-in cheap CCTV firmware timestamp (bottom-right) -->
+  <g font-family="monospace" font-size="22" fill="#dadada" opacity="0.85">
+    <text x="1258" y="674" text-anchor="end">CAM-01 / JGL-RW06</text>
+    <text x="1258" y="698" text-anchor="end">22-JUN-2026  05:48:11</text>
+  </g>
+  <!-- burned-in label top-left -->
+  <g font-family="monospace" font-size="22" fill="#dadada" opacity="0.85">
+    <text x="22" y="36">[REC]  DAWN</text>
+  </g>
+</svg>

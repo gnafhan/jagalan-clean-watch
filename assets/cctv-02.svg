@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="POV CCTV simulasi titik rawan sampah 2">
+  <defs>
+    <radialGradient id="pool1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3d2c1a" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#3d2c1a" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#3d2c1a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig1" cx="50%" cy="50%" r="75%">
+      <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.85"/>
+    </radialGradient>
+    <filter id="grain1" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="13" />
+      <feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0   0 0 0 0.35 0" />
+    </filter>
+  </defs>
+
+  <!-- sky / wall -->
+  <polygon points="0,0 1280,0 1280,360.0 0,396.00000000000006" fill="#0c0d10" />
+  <!-- wall stripes -->
+  <line x1="0" y1="0" x2="1280" y2="-30" stroke="#2a1f15" stroke-width="1" opacity="0.45" />
+<line x1="0" y1="60" x2="1280" y2="30" stroke="#2a1f15" stroke-width="1" opacity="0.45" />
+<line x1="0" y1="120" x2="1280" y2="90" stroke="#2a1f15" stroke-width="1" opacity="0.45" />
+<line x1="0" y1="180" x2="1280" y2="150" stroke="#2a1f15" stroke-width="1" opacity="0.45" />
+<line x1="0" y1="240" x2="1280" y2="210" stroke="#2a1f15" stroke-width="1" opacity="0.45" />
+<line x1="0" y1="300" x2="1280" y2="270" stroke="#2a1f15" stroke-width="1" opacity="0.45" />
+<rect x="230.39999999999998" y="0" width="14" height="396.00000000000006" fill="#1f1812" opacity="0.85" />
+<rect x="230.39999999999998" y="0" width="14" height="396.00000000000006" fill="#000" opacity="0.5" />
+<rect x="1088.0" y="0" width="14" height="396.00000000000006" fill="#1f1812" opacity="0.85" />
+<rect x="1088.0" y="0" width="14" height="396.00000000000006" fill="#000" opacity="0.5" />
+
+
+  <!-- ground (perspective) -->
+  <polygon points="0,396.00000000000006 1280,360.0 1280,720 0,720" fill="#1a1410" />
+  <!-- ground perspective grid (faint) -->
+  <g stroke="#2a1f15" stroke-width="1" opacity="0.35">
+    <line x1="0" y1="468.0" x2="1280" y2="446.4" />
+    <line x1="0" y1="561.6" x2="1280" y2="547.2" />
+    <line x1="-150" y1="720" x2="512.0" y2="360.0" />
+    <line x1="640.0" y1="360.0" x2="896.0" y2="720" />
+    <line x1="768.0" y1="360.0" x2="1480" y2="720" />
+  </g>
+
+  <!-- ambient sodium light pool on ground -->
+  <ellipse cx="832.0" cy="540.0" rx="380" ry="160" fill="url(#pool1)" />
+
+  <!-- trash can / nearby object -->
+  
+        <rect x="128.0" y="302.4" width="80" height="110" fill="#0d0b09" />
+        <rect x="128.0" y="302.4" width="80" height="14" fill="#1a1612" />
+        <ellipse cx="168.0" cy="396.00000000000006" rx="40" ry="4" fill="#000" opacity="0.7" />
+    
+
+  <!-- trash piles -->
+  <ellipse cx="921.5999999999999" cy="561.6" rx="32.199999999999996" ry="20.7" fill="#0a0807" />
+<ellipse cx="915.5999999999999" cy="557.6" rx="24.15" ry="14.489999999999998" fill="#0e0b09" />
+<ellipse cx="946.8999999999999" cy="566.2" rx="20.7" ry="13.799999999999999" fill="#0c0907" />
+<rect x="900.4798288129674" y="575.0753594143033" width="2.3789926959525785" height="1.427395617571547" fill="#1a1612" transform="rotate(90 900.4798288129674 575.0753594143033)" />
+<rect x="886.3431991864973" y="552.8624454697865" width="4.433792136590076" height="2.6602752819540454" fill="#1a1612" transform="rotate(64 886.3431991864973 552.8624454697865)" />
+<rect x="899.1422489923751" y="566.4526795877904" width="3.37740128831719" height="2.026440772990314" fill="#1a1612" transform="rotate(58 899.1422489923751 566.4526795877904)" />
+<rect x="913.1361395526845" y="564.6027917114119" width="4.692017715361445" height="2.8152106292168666" fill="#1a1612" transform="rotate(51 913.1361395526845 564.6027917114119)" />
+  <ellipse cx="435.20000000000005" cy="475.20000000000005" rx="22.4" ry="14.399999999999999" fill="#0a0807" />
+<ellipse cx="429.20000000000005" cy="471.20000000000005" rx="16.799999999999997" ry="10.079999999999998" fill="#0e0b09" />
+<ellipse cx="452.80000000000007" cy="478.40000000000003" rx="14.399999999999999" ry="9.6" fill="#0c0907" />
+<rect x="433.2112755561356" y="473.5483993557152" width="2.4156182375433657" height="1.4493709425260193" fill="#1a1612" transform="rotate(86 433.2112755561356 473.5483993557152)" />
+<rect x="408.66594850740125" y="475.9720805385774" width="4.694893910095814" height="2.8169363460574885" fill="#1a1612" transform="rotate(10 408.66594850740125 475.9720805385774)" />
+<rect x="426.27713071135867" y="484.0891434325553" width="4.100294896384234" height="2.4601769378305405" fill="#1a1612" transform="rotate(48 426.27713071135867 484.0891434325553)" />
+<rect x="417.4277076677912" y="484.27315302239236" width="4.853813589924545" height="2.912288153954727" fill="#1a1612" transform="rotate(54 417.4277076677912 484.27315302239236)" />
+
+  <!-- vague human silhouette (anonymous) -->
+  <ellipse cx="606.0" cy="463.79999999999995" rx="23.584000000000003" ry="46.9" fill="#000" opacity="0.45" /><circle cx="606.0" cy="410.19999999999993" r="13.7216" fill="#000" opacity="0.45" /><rect x="618.864" y="450.3999999999999" width="7.7184" height="60.300000000000004" fill="#000" opacity="0.36000000000000004" transform="rotate(20 618.864 450.3999999999999)" />
+
+  <!-- vignette -->
+  <rect width="100%" height="100%" fill="url(#vig1)" />
+
+  <!-- noise grain -->
+  <rect width="100%" height="100%" filter="url(#grain1)" opacity="0.45" />
+
+  <!-- burned-in cheap CCTV firmware timestamp (bottom-right) -->
+  <g font-family="monospace" font-size="22" fill="#dadada" opacity="0.85">
+    <text x="1258" y="674" text-anchor="end">CAM-01 / JGL-RW06</text>
+    <text x="1258" y="698" text-anchor="end">22-JUN-2026  21:14:33</text>
+  </g>
+  <!-- burned-in label top-left -->
+  <g font-family="monospace" font-size="22" fill="#dadada" opacity="0.85">
+    <text x="22" y="36">[REC]  NIGHT</text>
+  </g>
+</svg>

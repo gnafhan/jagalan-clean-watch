@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0A0A0A" />
+<meta name="description" content="Jagalan Clean Watch — media peringatan visual lingkungan untuk titik rawan pembuangan sampah." />
+<meta name="robots" content="noindex" />
+<title>JAGALAN CLEAN WATCH — DETEKSI AKTIVITAS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ─────────────────────────────────────────────── -->
+<!--   GLOBAL FILTERS (grain + scanline overlay)     -->
+<!-- ─────────────────────────────────────────────── -->
+<svg class="grain-svg" aria-hidden="true">
+  <filter id="noiseFilter">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" />
+    <feColorMatrix type="matrix" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0   0 0 0 0.18 0" />
+  </filter>
+  <rect width="100%" height="100%" filter="url(#noiseFilter)" />
+</svg>
+<div class="scanline-overlay" aria-hidden="true"></div>
+
+<!-- ─────────────────────────────────────────────── -->
+<!--                     HEADER                      -->
+<!-- ─────────────────────────────────────────────── -->
+<header class="topbar" role="banner">
+  <div class="topbar__row">
+    <div class="topbar__brand">
+      <span class="brand__mark" aria-hidden="true">+</span>
+      <span class="brand__name">JAGALAN CLEAN WATCH</span>
+      <span class="brand__rev">REV 2026.06</span>
+    </div>
+    <div class="topbar__status">
+      <span class="rec-dot" aria-hidden="true"></span>
+      <span class="rec-text">PERINGATAN VISUAL AKTIF</span>
+      <span class="topbar__time" id="topbar-time">--:--:-- WIB</span>
+    </div>
+  </div>
+  <div class="topbar__sub">
+    <span>// MEDIA EDUKASI &amp; PERINGATAN LINGKUNGAN</span>
+    <span aria-hidden="true">UNIT / D-01</span>
+  </div>
+</header>
+
+<main class="grid" id="main">
+
+  <!-- ─────────────────────────────────────────────── -->
+  <!--   SECTION 1 — DETEKSI UTAMA (FIRST SCREEN)      -->
+  <!-- ─────────────────────────────────────────────── -->
+  <section class="cell cell--frame" aria-labelledby="h-detect">
+
+    <div class="frame-meta">
+      <span class="frame-meta__id" id="incident-id">[ DET-0000-00 ]</span>
+      <span class="frame-meta__sep" aria-hidden="true">///</span>
+      <span class="frame-meta__loc">TITIK RAWAN SAMPAH — JAGALAN</span>
+    </div>
+
+    <figure class="cctv" aria-label="Frame pemantauan visual">
+      <div class="cctv__viewport">
+        <img id="main-image" class="cctv__img" src="assets/cctv-01.svg" alt="Frame pemantauan visual titik rawan sampah Jagalan" />
+
+        <!-- HUD Overlays -->
+        <div class="hud hud--corners" aria-hidden="true">
+          <span class="hud__corner hud__corner--tl"></span>
+          <span class="hud__corner hud__corner--tr"></span>
+          <span class="hud__corner hud__corner--bl"></span>
+          <span class="hud__corner hud__corner--br"></span>
+        </div>
+
+        <div class="hud hud--top" aria-hidden="true">
+          <span class="hud__rec"><span class="hud__rec-dot"></span>REC</span>
+          <span class="hud__cam">CAM-01 / JGL-RW06</span>
+          <span class="hud__date" id="hud-date">--/--/----</span>
+        </div>
+
+        <div class="hud hud--bottom" aria-hidden="true">
+          <span class="hud__coords">-7.8014° / 110.3722°</span>
+          <span class="hud__sig">SIG <span class="hud__bars"><i></i><i></i><i></i><i></i></span></span>
+          <span class="hud__time" id="hud-time">--:--:-- WIB</span>
+        </div>
+
+        <!-- Detection bounding boxes (positions set via CSS vars from JS) -->
+        <div class="detbox detbox--person" id="detbox-person" aria-hidden="true">
+          <span class="detbox__corner detbox__corner--tl"></span>
+          <span class="detbox__corner detbox__corner--tr"></span>
+          <span class="detbox__corner detbox__corner--bl"></span>
+          <span class="detbox__corner detbox__corner--br"></span>
+          <span class="detbox__leader detbox__leader--person"></span>
+          <span class="detbox__label detbox__label--person">
+            <span class="detbox__label-row"><b>SUBJEK</b><span id="masked-name">Ghi***</span></span>
+            <span class="detbox__label-row"><b>CONF.</b><span id="conf-person">0.00</span></span>
+            <span class="detbox__label-row"><b>STATUS</b><span class="detbox__status">TERDOKUMENTASI</span></span>
+          </span>
+        </div>
+
+        <div class="detbox detbox--plate" id="detbox-plate" aria-hidden="true">
+          <span class="detbox__corner detbox__corner--tl"></span>
+          <span class="detbox__corner detbox__corner--tr"></span>
+          <span class="detbox__corner detbox__corner--bl"></span>
+          <span class="detbox__corner detbox__corner--br"></span>
+          <span class="detbox__leader detbox__leader--plate"></span>
+          <span class="detbox__label detbox__label--plate">
+            <span class="detbox__label-row"><b>PLAT</b><span id="masked-plate">AB **** XX</span></span>
+            <span class="detbox__label-row"><b>CONF.</b><span id="conf-plate">0.00</span></span>
+            <span class="detbox__label-row"><b>STATUS</b><span class="detbox__status">DISAMARKAN</span></span>
+          </span>
+        </div>
+
+        <div class="detbox detbox--object" id="detbox-object" aria-hidden="true">
+          <span class="detbox__corner detbox__corner--tl"></span>
+          <span class="detbox__corner detbox__corner--tr"></span>
+          <span class="detbox__corner detbox__corner--bl"></span>
+          <span class="detbox__corner detbox__corner--br"></span>
+          <span class="detbox__leader detbox__leader--object"></span>
+          <span class="detbox__label detbox__label--object">
+            <span class="detbox__label-row"><b>OBJEK</b><span>SAMPAH</span></span>
+            <span class="detbox__label-row"><b>CONF.</b><span id="conf-object">0.00</span></span>
+            <span class="detbox__label-row"><b>STATUS</b><span class="detbox__status">TERPANTAU</span></span>
+          </span>
+        </div>
+
+        <!-- Vertical scanning beam -->
+        <div class="scan-beam" aria-hidden="true"></div>
+
+      </div>
+
+      <figcaption class="cctv__cap">
+        <span>POV PEMANTAUAN — TITIK RAWAN SAMPAH</span>
+        <span aria-hidden="true">// FRAME ANALISIS VISUAL</span>
+      </figcaption>
+    </figure>
+
+    <hr class="rule" />
+
+    <div class="alert">
+      <span class="alert__badge">DETEKSI AKTIVITAS</span>
+      <h1 id="h-detect" class="alert__title">Aktivitas Pembuangan Sampah Terdeteksi</h1>
+      <p class="alert__sub">
+        Area ini berada dalam pemantauan visual. Jangan membuang sampah sembarangan di titik ini.
+      </p>
+    </div>
+
+    <hr class="rule" />
+
+    <dl class="meta">
+      <div class="meta__row">
+        <dt>Waktu Deteksi</dt>
+        <dd><span id="meta-time">--:-- WIB</span></dd>
+      </div>
+      <div class="meta__row">
+        <dt>Lokasi</dt>
+        <dd>Titik Rawan Sampah — Jagalan</dd>
+      </div>
+      <div class="meta__row">
+        <dt>Status</dt>
+        <dd>Dokumentasi tersimpan</dd>
+      </div>
+      <div class="meta__row">
+        <dt>Diperbarui</dt>
+        <dd><span id="meta-updated">--</span></dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- ─────────────────────────────────────────────── -->
+  <!--   SECTION 2 — RIWAYAT VISUAL                    -->
+  <!-- ─────────────────────────────────────────────── -->
+  <section class="cell cell--history" aria-labelledby="h-history">
+    <header class="cell__head">
+      <span class="cell__num">02</span>
+      <h2 id="h-history" class="cell__title">RIWAYAT VISUAL</h2>
+      <span class="cell__hint">// ENTRI TERDOKUMENTASI</span>
+    </header>
+
+    <ul class="history" id="history-list" role="list">
+      <!-- populated by script.js -->
+    </ul>
+  </section>
+
+  <!-- ─────────────────────────────────────────────── -->
+  <!--   SECTION 3 — STATISTIK RINGKAS                 -->
+  <!-- ─────────────────────────────────────────────── -->
+  <section class="cell cell--stats" aria-labelledby="h-stats">
+    <header class="cell__head">
+      <span class="cell__num">03</span>
+      <h2 id="h-stats" class="cell__title">PARAMETER PEMANTAUAN</h2>
+      <span class="cell__hint">// RINGKASAN AKTIF</span>
+    </header>
+
+    <ul class="stats" role="list">
+      <li class="stat">
+        <span class="stat__num">01</span>
+        <span class="stat__label">Titik Rawan</span>
+      </li>
+      <li class="stat">
+        <span class="stat__num">06</span>
+        <span class="stat__label">Deteksi Visual</span>
+      </li>
+      <li class="stat">
+        <span class="stat__num" id="stat-cycle">--</span>
+        <span class="stat__label">Pembaruan Sistem</span>
+      </li>
+      <li class="stat">
+        <span class="stat__num">ON</span>
+        <span class="stat__label">Imbauan Aktif</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ─────────────────────────────────────────────── -->
+  <!--   SECTION 4 — IMBAUAN LINGKUNGAN                -->
+  <!-- ─────────────────────────────────────────────── -->
+  <section class="cell cell--call" aria-labelledby="h-call">
+    <header class="cell__head">
+      <span class="cell__num">04</span>
+      <h2 id="h-call" class="cell__title">IMBAUAN LINGKUNGAN</h2>
+      <span class="cell__hint">// PESAN UTAMA</span>
+    </header>
+
+    <p class="call__lede">
+      Sampah yang dibuang sembarangan dapat menyumbat saluran, menurunkan kualitas lingkungan, dan mengganggu warga sekitar. Mari jaga kebersihan lingkungan Jagalan.
+    </p>
+
+    <ul class="call__list" role="list">
+      <li><span aria-hidden="true">&gt;</span> Buang sampah pada tempat yang disediakan.</li>
+      <li><span aria-hidden="true">&gt;</span> Pisahkan sampah organik dan anorganik bila memungkinkan.</li>
+      <li><span aria-hidden="true">&gt;</span> Laporkan tumpukan tidak terkelola kepada pengurus RT setempat.</li>
+    </ul>
+  </section>
+
+</main>
+
+<!-- ─────────────────────────────────────────────── -->
+<!--                     FOOTER                      -->
+<!-- ─────────────────────────────────────────────── -->
+<footer class="foot" role="contentinfo">
+  <div class="foot__row">
+    <span class="foot__org">PROGRAM KKN-PPM UGM</span>
+    <span class="foot__sep" aria-hidden="true">///</span>
+    <span class="foot__role">MEDIA EDUKASI DAN PERINGATAN VISUAL LINGKUNGAN</span>
+  </div>
+  <p class="foot__disc">
+    Media peringatan lingkungan. Identitas personal tidak ditampilkan. Dokumentasi visual digunakan sebagai sarana edukasi dan tidak dipublikasikan untuk tujuan identifikasi pribadi.
+  </p>
+  <div class="foot__bottom">
+    <span>© 2026 JAGALAN CLEAN WATCH</span>
+    <span aria-hidden="true">UNIT / D-01 ® REV 2026.06</span>
+  </div>
+</footer>
+
+<noscript>
+  <div class="noscript">
+    <strong>PERINGATAN:</strong> Area ini berada dalam pemantauan visual. Jangan membuang sampah sembarangan di titik ini. — Program KKN-PPM UGM.
+  </div>
+</noscript>
+
+<script src="script.js" defer></script>
+</body>
+</html>
